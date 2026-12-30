@@ -84,7 +84,7 @@
       var a = document.createElement("a");
       var f = new FormData(form);
       a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Withdrawal: " + f.get("programa")) +
-        "&body=" + encodeURIComponent([T.declaracion, f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
+        "&body=" + encodeURIComponent(["I hereby give notice that I withdraw from my contract of registration.", f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
       est.appendChild(a);
     }
   }

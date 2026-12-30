@@ -86,7 +86,7 @@
       var a = document.createElement("a");
       var f = new FormData(form);
       a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Desistimiento: " + f.get("programa")) +
-        "&body=" + encodeURIComponent([T.declaracion, f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
+        "&body=" + encodeURIComponent(["Por la presente comunico que desisto de mi contrato de inscripción.", f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
       est.appendChild(a);
     }
   }
