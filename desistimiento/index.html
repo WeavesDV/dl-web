@@ -76,7 +76,7 @@
    enviar el acuse de recibo a la persona y avisar a info@. Responde {"ok":true} solo si el acuse ha salido. */
 (function () {
   var ENDPOINT = "https://n8n.weavewp.com/webhook/dl-desistimiento-web";
-  var T = {"nombre": "Escribe tu nombre y apellidos.", "email": "Revisa el email: no parece válido.", "programa": "Indica el programa.", "enviando": "Enviando…", "declaracion": "Al confirmar, nos comunicas que desistes de tu inscripción en este programa.", "fallo": "No hemos podido registrar tu solicitud. Inténtalo de nuevo o escríbenos a "};
+  var T = {"nombre": "Escribe tu nombre y apellidos.", "email": "Revisa el email: no parece válido.", "programa": "Indica el programa.", "enviando": "Enviando…", "declaracion": "Al confirmar, nos comunicas que desistes de tu inscripción en este programa.", "fallo": "Tu solicitud no se ha enviado. Para desistir, escríbenos con estos mismos datos a "};
   var form = document.getElementById("form-desistimiento"), est = document.getElementById("des-estado"),
       fin = document.getElementById("des-fin");
   if (!form) return;
@@ -84,7 +84,9 @@
     est.textContent = msg; est.hidden = false; est.className = "form-estado err"; est.setAttribute("role", "alert");
     if (conCorreo) {
       var a = document.createElement("a");
-      a.href = "mailto:info@divinelightjourney.com"; a.textContent = "info@divinelightjourney.com";
+      var f = new FormData(form);
+      a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Desistimiento: " + f.get("programa")) +
+        "&body=" + encodeURIComponent([T.declaracion, f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
       est.appendChild(a);
     }
   }

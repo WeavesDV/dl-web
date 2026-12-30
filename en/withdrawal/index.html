@@ -74,7 +74,7 @@
    enviar el acuse de recibo a la persona y avisar a info@. Responde {"ok":true} solo si el acuse ha salido. */
 (function () {
   var ENDPOINT = "https://n8n.weavewp.com/webhook/dl-desistimiento-web";
-  var T = {"nombre": "Enter your full name.", "email": "Check the email address: it does not look valid.", "programa": "Enter the program.", "enviando": "Sending…", "declaracion": "By confirming, you notify us that you withdraw from your registration for this program.", "fallo": "We could not register your request. Try again or write to us at "};
+  var T = {"nombre": "Enter your full name.", "email": "Check the email address: it does not look valid.", "programa": "Enter the program.", "enviando": "Sending…", "declaracion": "By confirming, you notify us that you withdraw from your registration for this program.", "fallo": "Your request was not sent. To withdraw, write to us with these same details at "};
   var form = document.getElementById("form-desistimiento"), est = document.getElementById("des-estado"),
       fin = document.getElementById("des-fin");
   if (!form) return;
@@ -82,7 +82,9 @@
     est.textContent = msg; est.hidden = false; est.className = "form-estado err"; est.setAttribute("role", "alert");
     if (conCorreo) {
       var a = document.createElement("a");
-      a.href = "mailto:info@divinelightjourney.com"; a.textContent = "info@divinelightjourney.com";
+      var f = new FormData(form);
+      a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Withdrawal: " + f.get("programa")) +
+        "&body=" + encodeURIComponent([T.declaracion, f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
       est.appendChild(a);
     }
   }
