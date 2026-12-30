@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withdraw from contract · Divine Light Journey</title>
+<meta name="description" content="Form to withdraw from an online purchase at Divine Light Journey.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Withdraw from contract · Divine Light Journey">
+<meta property="og:description" content="Form to withdraw from an online purchase at Divine Light Journey.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US"><link rel="alternate" hreflang="es" href="https://divinelightjourney.com/desistimiento/"><link rel="alternate" hreflang="en" href="https://divinelightjourney.com/en/withdrawal/"><link rel="alternate" hreflang="x-default" href="https://divinelightjourney.com/desistimiento/"><link rel="canonical" href="https://divinelightjourney.com/en/withdrawal/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20261125a">
+<script>document.documentElement.classList.add("rv");</script>
+</head>
+<body class="con-cristal">
+<nav class="nav"><div class="wrap"><a class="brand" href="../" aria-label="Divine Light Journey"><img src="../../assets/img/logo-dl-3x.png" srcset="../../assets/img/logo-dl-2x.png 2x, ../../assets/img/logo-dl-3x.png 3x" alt="Divine Light Journey" width="279" height="88" decoding="async"></a><ul><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../experiences/">Experiences</a></li><li><a href="./">Mission</a></li><li><a href="../contact/">Contact</a></li><li><a href="../reconecta/">REConecta</a></li></ul><details class="menu"><summary>Menu</summary><ul><li><a href="../">Home</a></li><li><a href="../about-us/">About us</a></li><li><a href="../experiences/">Experiences</a></li><li><a href="./">Mission</a></li><li><a href="../contact/">Contact</a></li><li><a href="../reconecta/">REConecta</a></li></ul></details><span class="lang"><a href="../../desistimiento/">ES</a> · <b>EN</b></span></div></nav>
+<script>
+(function () {
+  var nav = document.querySelector("nav.nav");
+  if (!nav) return;
+  // --navh síncrono (justo tras la barra) para que el hueco del menú fijo no dé un salto al cargar.
+  function medir() { document.documentElement.style.setProperty("--navh", Math.round(nav.getBoundingClientRect().height) + "px"); }
+  medir();
+  addEventListener("resize", medir);
+  addEventListener("DOMContentLoaded", medir);
+  // Cristal mientras se ve la cabecera de la página; cielo cuando ha salido por arriba; cristal otra vez al
+  // asomar el pie. Vale para todas las páginas: cada una empieza por <body><nav><script><header>. El menú
+  // centrado de /v2/ no cambia (sale antes).
+  var pegado = false, pendiente = false;
+  function conmutar() {
+    pendiente = false;
+    var hero = document.querySelector("body > header") || document.querySelector(".hero-retrato"),
+        pie = document.querySelector("footer");
+    var quiere;
+    if (hero && pie) {
+      var fuera = hero.getBoundingClientRect().bottom <= nav.getBoundingClientRect().height + 1;
+      var alFinal = pie.getBoundingClientRect().top <= window.innerHeight - 80;
+      quiere = fuera && !alFinal;
+    } else {
+      quiere = (window.scrollY || 0) > 24;
+    }
+    if (quiere !== pegado) { pegado = quiere; nav.classList.toggle("nav--pegado", pegado); }
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(conmutar); } }
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  addEventListener("DOMContentLoaded", pedir);   // el script va antes del hero y del pie: aún no existen
+  conmutar();
+})();
+</script><section class="s-cream"><div class="wrap" style="max-width:720px">
+  <div class="eyebrow">Online purchases</div>
+  <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:18px">Withdraw from contract</h1>
+  <p>If you registered for one of our online programs and have changed your mind, you can withdraw during the 14 calendar days following your purchase. You do not have to give a reason.</p>
+  <form class="form" id="form-desistimiento" method="post" novalidate style="margin-top:28px">
+    <div class="field"><label for="d-n">Full name</label><input id="d-n" name="nombre" required autocomplete="name"></div>
+    <div class="field"><label for="d-e">Email used for the purchase</label><input id="d-e" name="email" type="email" required autocomplete="email"></div>
+    <div class="field"><label for="d-p">Program</label><input id="d-p" name="programa" required value="REConecta · January 2027"></div>
+    <div class="hp" aria-hidden="true"><label for="d-x">Leave this field empty</label><input id="d-x" name="empresa" tabindex="-1" autocomplete="off"></div>
+    <p style="margin:0">By confirming, you notify us that you withdraw from your registration for this program.</p>
+    <button class="btn btn-primary" type="submit" style="justify-self:start">Confirm withdrawal</button>
+    <p class="form-estado" id="des-estado" role="status" aria-live="polite" hidden></p>
+    <p class="hint">We use this information only to handle your request, in accordance with our <a href="../legal/privacy/">privacy policy</a>. You can also write to us at <a href="mailto:info@divinelightjourney.com">info@divinelightjourney.com</a>. See the <a href="../legal/terms/#reconecta">REConecta conditions</a>.</p>
+  </form>
+  <div id="des-fin" class="form-estado ok" role="status" tabindex="-1" style="margin-top:28px;padding:20px 24px" hidden>
+    <h2 style="font-size:1.35rem;margin:0 0 8px">We have received your withdrawal</h2>
+    <p style="margin:0">We have sent an acknowledgement of receipt, with the date and time, to <strong id="des-email"></strong>. We will refund the amount within a maximum of 14 calendar days, using the same means of payment.</p>
+  </div>
+</div></section>
+<script>
+/* Desistimiento: POST a un webhook propio de n8n, que debe guardar la solicitud con fecha y hora,
+   enviar el acuse de recibo a la persona y avisar a info@. Responde {"ok":true} solo si el acuse ha salido. */
+(function () {
+  var ENDPOINT = "https://n8n.weavewp.com/webhook/dl-desistimiento-web";
+  var T = {"nombre": "Enter your full name.", "email": "Check the email address: it does not look valid.", "programa": "Enter the program.", "enviando": "Sending…", "declaracion": "By confirming, you notify us that you withdraw from your registration for this program.", "fallo": "We could not register your request. Try again or write to us at "};
+  var form = document.getElementById("form-desistimiento"), est = document.getElementById("des-estado"),
+      fin = document.getElementById("des-fin");
+  if (!form) return;
+  function error(msg, conCorreo) {
+    est.textContent = msg; est.hidden = false; est.className = "form-estado err"; est.setAttribute("role", "alert");
+    if (conCorreo) {
+      var a = document.createElement("a");
+      a.href = "mailto:info@divinelightjourney.com"; a.textContent = "info@divinelightjourney.com";
+      est.appendChild(a);
+    }
+  }
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var d = new FormData(form), v = function (k) { return String(d.get(k) || "").trim(); };
+    if (v("nombre").length < 2) return error(T.nombre);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return error(T.email);
+    if (!v("programa")) return error(T.programa);
+    est.hidden = true;
+    var btn = form.querySelector("button[type=submit]"), texto = btn.textContent;
+    btn.disabled = true; btn.textContent = T.enviando;
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nombre: v("nombre"), email: v("email"), programa: v("programa"),
+        declaracion: T.declaracion, idioma: document.documentElement.lang, empresa: v("empresa"), origen: location.href })
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || j.ok !== true) throw new Error("sin confirmar");
+      document.getElementById("des-email").textContent = v("email");
+      form.style.display = "none"; fin.hidden = false; fin.focus();
+    }).catch(function () { error(T.fallo, true); }).then(function () { btn.disabled = false; btn.textContent = texto; });
+  });
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand">Divine Light Journey</div>
+      <p>Personal growth, well-being and human development.</p>
+    </div>
+    <div><h4>Information</h4><ul>
+      <li><a href="../about-us/">About us</a></li>
+      <li><a href="./">Mission</a></li>
+      <li><a href="../contact/">Contact</a></li><li><a href="../reconecta/">REConecta</a></li></ul></div>
+    <div><h4>Experiences</h4><ul>
+      <li><a href="../reconecta/">REConecta</a></li>
+      <li><a href="../experiences/">Programs and trainings</a></li>
+      <li><a href="../experiences/">Mentoring</a></li>
+      <li><a href="../experiences/">Retreats</a></li></ul></div>
+    <div><h4>Legal</h4><ul>
+      <li><a href="../legal/privacy/">Privacy</a></li>
+      <li><a href="../legal/terms/">Terms and conditions</a></li>
+      <li><a href="../legal/cookies/">Cookies</a></li>
+      <li><a href="../withdrawal/">Withdraw from contract here</a></li>
+      <li><a href="#" data-ck-open>Cookie settings</a></li></ul></div>
+  </div>
+  <div class="legalbar">© 2026 Divine Light Journey · All rights reserved</div>
+</footer>
+<script>
+(function () {
+  var els = [].slice.call(document.querySelectorAll("[data-reveal]"));
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (e) { e.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<div class="modal" id="dialogo-contacto" hidden>
+  <div class="modal-fondo" data-cerrar-modal></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo">
+    <button class="modal-cerrar" type="button" aria-label="Close" data-cerrar-modal>&times;</button>
+    <h2 id="dlg-titulo">Let's talk</h2>
+    <p class="modal-intro">Tell us what you need and we will get back to you as soon as possible.</p>
+    <form class="form" action="mailto:info@divinelightjourney.com" method="post" enctype="text/plain">
+      <div class="field"><label for="dlg-n">Name</label><input id="dlg-n" name="nombre" required autocomplete="name"></div>
+      <div class="field"><label for="dlg-e">Email</label><input id="dlg-e" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="dlg-m">Message</label><textarea id="dlg-m" name="mensaje" rows="4" required></textarea></div>
+      <button class="btn btn-primary" type="submit">Send message</button>
+      <p class="hint">When you send it, your email app will open with the message ready to go.</p>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  var dlg = document.getElementById("dialogo-contacto");
+  if (!dlg) return;
+  var ultimoFoco = null;
+
+  function abrir(ev) {
+    if (ev) ev.preventDefault();
+    ultimoFoco = document.activeElement;
+    dlg.hidden = false;
+    document.body.classList.add("modal-abierto");
+    var primero = dlg.querySelector("input, textarea") || dlg.querySelector("button");
+    if (primero) primero.focus();
+  }
+  function cerrar() {
+    dlg.hidden = true;
+    document.body.classList.remove("modal-abierto");
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-modal]")) { abrir(ev); return; }
+    if (ev.target.closest("[data-cerrar-modal]")) cerrar();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (dlg.hidden) return;
+    if (ev.key === "Escape") { cerrar(); return; }
+    if (ev.key !== "Tab") return;
+    // el foco no se escapa del diálogo mientras está abierto
+    var foco = [].slice.call(dlg.querySelectorAll("button, input, textarea, a[href]")).filter(function (e) {
+      return !e.disabled && e.offsetParent !== null;
+    });
+    if (!foco.length) return;
+    var primero = foco[0], ultimo = foco[foco.length - 1];
+    if (ev.shiftKey && document.activeElement === primero) { ev.preventDefault(); ultimo.focus(); }
+    else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primero.focus(); }
+  });
+})();
+</script>
+<script src="../../assets/vendor/js.cookie.min.js" defer></script>
+<script src="../../assets/consent.js" defer></script>
+</body>
+</html>
