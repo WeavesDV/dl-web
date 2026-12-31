@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desistir del contrato · Divine Light Journey</title>
-<meta name="description" content="Formulario para desistir de una compra online en Divine Light Journey.">
+<meta name="description" content="Cómo desistir de la compra de REConecta en los 14 días siguientes.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Desistir del contrato · Divine Light Journey">
-<meta property="og:description" content="Formulario para desistir de una compra online en Divine Light Journey.">
+<meta property="og:description" content="Cómo desistir de la compra de REConecta en los 14 días siguientes.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES"><link rel="alternate" hreflang="es" href="https://divinelightjourney.com/desistimiento/"><link rel="alternate" hreflang="en" href="https://divinelightjourney.com/en/withdrawal/"><link rel="alternate" hreflang="x-default" href="https://divinelightjourney.com/desistimiento/"><link rel="canonical" href="https://divinelightjourney.com/desistimiento/">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -52,67 +52,26 @@
   conmutar();
 })();
 </script>
-<section class="s-cream"><div class="wrap" style="max-width:720px">
+<section class="s-cream"><div class="wrap legal" style="max-width:720px">
   <div class="eyebrow">Compras online</div>
   <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:18px">Desistir del contrato</h1>
-  <p>Si te has inscrito en uno de nuestros programas online y has cambiado de opinión, puedes desistir durante los 14 días naturales siguientes a la compra. No tienes que explicar el motivo.</p>
-  <form class="form" id="form-desistimiento" method="post" novalidate style="margin-top:28px">
-    <div class="field"><label for="d-n">Nombre y apellidos</label><input id="d-n" name="nombre" required autocomplete="name"></div>
-    <div class="field"><label for="d-e">Email con el que hiciste la compra</label><input id="d-e" name="email" type="email" required autocomplete="email"></div>
-    <div class="field"><label for="d-p">Programa</label><input id="d-p" name="programa" required value="REConecta · Enero de 2027"></div>
-    <div class="hp" aria-hidden="true"><label for="d-x">No rellenar este campo</label><input id="d-x" name="empresa" tabindex="-1" autocomplete="off"></div>
-    <p style="margin:0">Al confirmar, nos comunicas que desistes de tu inscripción en este programa.</p>
-    <button class="btn btn-primary" type="submit" style="justify-self:start">Confirmar desistimiento</button>
-    <p class="form-estado" id="des-estado" role="status" aria-live="polite" hidden></p>
-    <p class="hint">Usamos estos datos solo para gestionar tu solicitud, según la <a href="/legal/privacidad/">política de privacidad</a>. También puedes escribirnos a <a href="mailto:info@divinelightjourney.com">info@divinelightjourney.com</a>. Consulta las <a href="/legal/terminos/#reconecta">condiciones de REConecta</a>.</p>
-  </form>
-  <div id="des-fin" class="form-estado ok" role="status" tabindex="-1" style="margin-top:28px;padding:20px 24px" hidden>
-    <h2 style="font-size:1.35rem;margin:0 0 8px">Hemos recibido tu desistimiento</h2>
-    <p style="margin:0">Te hemos enviado un acuse de recibo, con la fecha y la hora, a <strong id="des-email"></strong>. Te devolveremos el importe en un máximo de 14 días naturales, con el mismo medio de pago.</p>
-  </div>
+  <p>Si te has inscrito en REConecta y has cambiado de opinión, puedes desistir durante los 14 días naturales siguientes a la compra, sin dar explicaciones. Lo haces directamente desde tu cuenta de la Escuela de Divine Light Journey.</p>
+  <h2>Cómo hacerlo</h2>
+  <ol>
+    <li>Entra en la Escuela con el acceso que recibiste por correo electrónico al inscribirte.</li>
+    <li>Abre «Mi cuenta» y busca REConecta en «Mis compras». Ahí verás también hasta qué día puedes desistir.</li>
+    <li>Pulsa «Desistir de la compra» y después «Confirmar desistimiento».</li>
+  </ol>
+  <h2>Qué ocurre después</h2>
+  <ul>
+    <li>Recibirás enseguida un correo electrónico de confirmación.</li>
+    <li>Te devolveremos automáticamente el importe íntegro, con el mismo medio de pago. El banco puede tardar unos días en reflejarlo.</li>
+    <li>Dejarás de tener acceso al programa y a sus grabaciones.</li>
+  </ul>
+  <h2>¿No puedes entrar en tu cuenta?</h2>
+  <p>Escríbenos dentro del plazo a <a href="mailto:info@divinelightjourney.com">info@divinelightjourney.com</a>, indicando tu nombre y el correo que usaste en la compra, y lo tramitaremos igualmente.</p>
+  <p>Consulta las <a href="/legal/terminos/#reconecta">condiciones de REConecta</a>.</p>
 </div></section>
-<script>
-/* Desistimiento: POST a un webhook propio de n8n, que debe guardar la solicitud con fecha y hora,
-   enviar el acuse de recibo a la persona y avisar a info@. Responde {"ok":true} solo si el acuse ha salido. */
-(function () {
-  var ENDPOINT = "https://n8n.weavewp.com/webhook/dl-desistimiento-web";
-  var T = {"nombre": "Escribe tu nombre y apellidos.", "email": "Revisa el email: no parece válido.", "programa": "Indica el programa.", "enviando": "Enviando…", "declaracion": "Al confirmar, nos comunicas que desistes de tu inscripción en este programa.", "fallo": "Tu solicitud no se ha enviado. Para desistir, escríbenos con estos mismos datos a "};
-  var form = document.getElementById("form-desistimiento"), est = document.getElementById("des-estado"),
-      fin = document.getElementById("des-fin");
-  if (!form) return;
-  function error(msg, conCorreo) {
-    est.textContent = msg; est.hidden = false; est.className = "form-estado err"; est.setAttribute("role", "alert");
-    if (conCorreo) {
-      var a = document.createElement("a");
-      var f = new FormData(form);
-      a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Desistimiento: " + f.get("programa")) +
-        "&body=" + encodeURIComponent(["Por la presente comunico que desisto de mi contrato de inscripción.", f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
-      est.appendChild(a);
-    }
-  }
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var d = new FormData(form), v = function (k) { return String(d.get(k) || "").trim(); };
-    if (v("nombre").length < 2) return error(T.nombre);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return error(T.email);
-    if (!v("programa")) return error(T.programa);
-    est.hidden = true;
-    var btn = form.querySelector("button[type=submit]"), texto = btn.textContent;
-    btn.disabled = true; btn.textContent = T.enviando;
-    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre: v("nombre"), email: v("email"), programa: v("programa"),
-        declaracion: T.declaracion, idioma: document.documentElement.lang, empresa: v("empresa"), origen: location.href })
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (j) {
-      if (!j || j.ok !== true) throw new Error("sin confirmar");
-      document.getElementById("des-email").textContent = v("email");
-      form.style.display = "none"; fin.hidden = false; fin.focus();
-    }).catch(function () { error(T.fallo, true); }).then(function () { btn.disabled = false; btn.textContent = texto; });
-  });
-})();
-</script>
 <footer>
   <div class="wrap">
     <div>

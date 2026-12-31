@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Withdraw from contract · Divine Light Journey</title>
-<meta name="description" content="Form to withdraw from an online purchase at Divine Light Journey.">
+<meta name="description" content="How to withdraw from your REConecta purchase within 14 days.">
 <meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="Withdraw from contract · Divine Light Journey">
-<meta property="og:description" content="Form to withdraw from an online purchase at Divine Light Journey.">
+<meta property="og:description" content="How to withdraw from your REConecta purchase within 14 days.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US"><link rel="alternate" hreflang="es" href="https://divinelightjourney.com/desistimiento/"><link rel="alternate" hreflang="en" href="https://divinelightjourney.com/en/withdrawal/"><link rel="alternate" hreflang="x-default" href="https://divinelightjourney.com/desistimiento/"><link rel="canonical" href="https://divinelightjourney.com/en/withdrawal/">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -50,67 +50,26 @@
   addEventListener("DOMContentLoaded", pedir);   // el script va antes del hero y del pie: aún no existen
   conmutar();
 })();
-</script><section class="s-cream"><div class="wrap" style="max-width:720px">
+</script><section class="s-cream"><div class="wrap legal" style="max-width:720px">
   <div class="eyebrow">Online purchases</div>
   <h1 style="font-size:clamp(2rem,4vw,3rem);margin-bottom:18px">Withdraw from contract</h1>
-  <p>If you registered for one of our online programs and have changed your mind, you can withdraw during the 14 calendar days following your purchase. You do not have to give a reason.</p>
-  <form class="form" id="form-desistimiento" method="post" novalidate style="margin-top:28px">
-    <div class="field"><label for="d-n">Full name</label><input id="d-n" name="nombre" required autocomplete="name"></div>
-    <div class="field"><label for="d-e">Email used for the purchase</label><input id="d-e" name="email" type="email" required autocomplete="email"></div>
-    <div class="field"><label for="d-p">Program</label><input id="d-p" name="programa" required value="REConecta · January 2027"></div>
-    <div class="hp" aria-hidden="true"><label for="d-x">Leave this field empty</label><input id="d-x" name="empresa" tabindex="-1" autocomplete="off"></div>
-    <p style="margin:0">By confirming, you notify us that you withdraw from your registration for this program.</p>
-    <button class="btn btn-primary" type="submit" style="justify-self:start">Confirm withdrawal</button>
-    <p class="form-estado" id="des-estado" role="status" aria-live="polite" hidden></p>
-    <p class="hint">We use this information only to handle your request, in accordance with our <a href="../legal/privacy/">privacy policy</a>. You can also write to us at <a href="mailto:info@divinelightjourney.com">info@divinelightjourney.com</a>. See the <a href="../legal/terms/#reconecta">REConecta conditions</a>.</p>
-  </form>
-  <div id="des-fin" class="form-estado ok" role="status" tabindex="-1" style="margin-top:28px;padding:20px 24px" hidden>
-    <h2 style="font-size:1.35rem;margin:0 0 8px">We have received your withdrawal</h2>
-    <p style="margin:0">We have sent an acknowledgement of receipt, with the date and time, to <strong id="des-email"></strong>. We will refund the amount within a maximum of 14 calendar days, using the same means of payment.</p>
-  </div>
+  <p>If you registered for REConecta and have changed your mind, you can withdraw during the 14 calendar days following your purchase, without giving a reason. You do it directly from your account at the Divine Light Journey school.</p>
+  <h2>How to do it</h2>
+  <ol>
+    <li>Log in to the school with the access details you received by email when you registered.</li>
+    <li>Open “Mi cuenta” (My account) and find REConecta under “Mis compras” (My purchases). There you will also see the last day on which you can withdraw.</li>
+    <li>Press “Desistir de la compra” (Withdraw from purchase) and then “Confirmar desistimiento” (Confirm withdrawal).</li>
+  </ol>
+  <h2>What happens next</h2>
+  <ul>
+    <li>You will receive a confirmation email right away.</li>
+    <li>We will automatically refund the full amount, using the same means of payment. Your bank may take a few days to show it.</li>
+    <li>You will no longer have access to the program or its recordings.</li>
+  </ul>
+  <h2>Can’t log in to your account?</h2>
+  <p>Write to us within the period at <a href="mailto:info@divinelightjourney.com">info@divinelightjourney.com</a>, giving your name and the email address you used for the purchase, and we will process it all the same.</p>
+  <p>See the <a href="../legal/terms/#reconecta">REConecta conditions</a>.</p>
 </div></section>
-<script>
-/* Desistimiento: POST a un webhook propio de n8n, que debe guardar la solicitud con fecha y hora,
-   enviar el acuse de recibo a la persona y avisar a info@. Responde {"ok":true} solo si el acuse ha salido. */
-(function () {
-  var ENDPOINT = "https://n8n.weavewp.com/webhook/dl-desistimiento-web";
-  var T = {"nombre": "Enter your full name.", "email": "Check the email address: it does not look valid.", "programa": "Enter the program.", "enviando": "Sending…", "declaracion": "By confirming, you notify us that you withdraw from your registration for this program.", "fallo": "Your request was not sent. To withdraw, write to us with these same details at "};
-  var form = document.getElementById("form-desistimiento"), est = document.getElementById("des-estado"),
-      fin = document.getElementById("des-fin");
-  if (!form) return;
-  function error(msg, conCorreo) {
-    est.textContent = msg; est.hidden = false; est.className = "form-estado err"; est.setAttribute("role", "alert");
-    if (conCorreo) {
-      var a = document.createElement("a");
-      var f = new FormData(form);
-      a.href = "mailto:info@divinelightjourney.com?subject=" + encodeURIComponent("Withdrawal: " + f.get("programa")) +
-        "&body=" + encodeURIComponent(["I hereby give notice that I withdraw from my contract of registration.", f.get("nombre"), f.get("email"), f.get("programa")].join("\n")); a.textContent = "info@divinelightjourney.com";
-      est.appendChild(a);
-    }
-  }
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var d = new FormData(form), v = function (k) { return String(d.get(k) || "").trim(); };
-    if (v("nombre").length < 2) return error(T.nombre);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email"))) return error(T.email);
-    if (!v("programa")) return error(T.programa);
-    est.hidden = true;
-    var btn = form.querySelector("button[type=submit]"), texto = btn.textContent;
-    btn.disabled = true; btn.textContent = T.enviando;
-    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ nombre: v("nombre"), email: v("email"), programa: v("programa"),
-        declaracion: T.declaracion, idioma: document.documentElement.lang, empresa: v("empresa"), origen: location.href })
-    }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (j) {
-      if (!j || j.ok !== true) throw new Error("sin confirmar");
-      document.getElementById("des-email").textContent = v("email");
-      form.style.display = "none"; fin.hidden = false; fin.focus();
-    }).catch(function () { error(T.fallo, true); }).then(function () { btn.disabled = false; btn.textContent = texto; });
-  });
-})();
-</script>
 <footer>
   <div class="wrap">
     <div>
