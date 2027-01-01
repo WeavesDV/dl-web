@@ -440,3 +440,14 @@ body.rc-page{padding-top:0}
 .rc-dia .rc-sub{margin-bottom:12px}
 .rc-dia p{text-wrap:pretty}
 .rc-dia p.rc-sub,.rc-dia p.rc-lema{text-wrap:balance}
+
+/* Qué puede cambiar: títulos más largos, con las tres listas a la misma altura */
+.rc-tal-cual{text-transform:none}
+.rc-cambio .n{letter-spacing:.09em}
+.rc-cambio h3{text-wrap:balance}
+.rc-cambio li{text-wrap:pretty}
+@media (min-width:1100px){
+  .rc-cambios{row-gap:0}
+  .rc-cambio{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  .rc-cambio h3{min-height:0}
+}
