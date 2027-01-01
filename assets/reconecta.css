@@ -435,3 +435,8 @@ body.rc-page{padding-top:0}
 .rc-sobre-cierre{max-width:900px;margin:clamp(36px,4.4vw,60px) auto 0;padding-top:clamp(30px,3.4vw,44px);border-top:1px solid var(--gold);text-align:center}
 .rc-sobre-cierre p{margin:0 auto;max-width:62ch;font-size:var(--rc-fs);line-height:1.75;color:var(--primary);text-wrap:balance}
 .rc-sobre-cierre .rc-sobre-proposito{margin-top:20px;max-width:none;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.45;text-wrap:balance}
+
+/* Clases: aire entre el subtítulo y el texto, y líneas sin palabras sueltas */
+.rc-dia .rc-sub{margin-bottom:12px}
+.rc-dia p{text-wrap:pretty}
+.rc-dia p.rc-sub,.rc-dia p.rc-lema{text-wrap:balance}
