@@ -412,3 +412,18 @@ body.rc-page{padding-top:0}
   .rc-hero .wrap{padding:32px 22px 34px;margin:0;width:100%}
   .rc-hero .wrap>.hero-col{position:relative;z-index:2}
 }
+
+/* Bonos de regalo: del blanco de «Momentos» al crema de «Tu inscripción incluye» */
+.rc-bonos{padding:clamp(40px,4.4vw,64px) 0 clamp(20px,2.4vw,36px);text-align:center;
+  background:linear-gradient(180deg,#FFFFFF 0%,#DCE9F0 26%,#F3F1EC 62%,var(--dawn) 100%)}
+.rc-bonos h2{margin:0 auto 14px;max-width:32ch;font-size:clamp(1.9rem,3.6vw,3.1rem);text-wrap:balance}
+.rc-bonos p{color:#5E5240;margin:0 auto;line-height:1.6;text-wrap:pretty}
+.rc-bonos .rc-bonos-sub{max-width:900px;font-size:clamp(1.1rem,1.5vw,1.25rem);text-wrap:balance}
+.rc-bonos-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:clamp(12px,1.6vw,24px)}
+.rc-bono img{width:100%}
+.rc-bono p{max-width:46ch}
+.rc-bonos .rc-bono-n{margin:4px auto 8px;font-size:13px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-ink)}
+.rc-bono h3{margin:0 auto 10px;max-width:22ch;font-size:clamp(1.45rem,2vw,1.75rem);line-height:1.22;text-wrap:balance}
+.rc-bonos .rc-bonos-pie{margin-top:clamp(30px,3.2vw,44px);max-width:62ch;font-family:var(--serif);font-style:italic;
+  font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.4;color:var(--primary);text-wrap:balance}
+@media (max-width:760px){.rc-bonos-dos{grid-template-columns:minmax(0,1fr)}}
