@@ -15,7 +15,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/site.css?v=20261125a">
-<link rel="stylesheet" href="../assets/reconecta.css?v=20270101d">
+<link rel="stylesheet" href="../assets/reconecta.css?v=20270101e">
 <style>
 /* Tres clases: rejillas a 3 columnas en escritorio */
 @media (min-width:901px){.rc-dias,.rc-res{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -146,11 +146,11 @@
       directo a través de Zoom, del 22 al 24 de enero de 2027. Cada clase tendrá una duración aproximada de
       2 horas y combinará enseñanzas, reflexión, experiencias de conexión interna, meditación e integración.</p>
     <p data-reveal style="--d:180ms;max-width:68ch">Las tres clases quedarán grabadas para que puedas
-      acceder a ellas posteriormente si no puedes acompañarnos en directo. Horario de España peninsular.</p>
+      acceder a ellas posteriormente si no puedes acompañarnos en directo. ¿Vives fuera de España? <a class="rc-hora-enlace" href="#hora-local">Consulta tu hora local</a>.</p>
     <ol class="rc-dias">
       <li data-reveal style="--d:0ms"><article class="rc-dia">
         <span class="n">Clase 01</span>
-        <p class="rc-fecha">Viernes 22 de enero · <span style="white-space:nowrap">19:00–21:00 h</span></p>
+        <p class="rc-fecha">Viernes 22 de enero · <span style="white-space:nowrap">19:00–21:00 h (Madrid)</span></p>
         <h3>REConectar</h3>
         <p class="rc-sub">Conecta con tu cuerpo y tu sentir.</p>
         <p>Aprenderás herramientas para salir del automatismo, la autoexigencia, el control y el ruido mental, y recuperar un estado de mayor calma, presencia y escucha interior. Renovarás la relación con tu cuerpo, tu sentir más profundo y tus experiencias vitales, desde la reconexión con el sentido más sagrado de tu propia vida.</p>
@@ -158,7 +158,7 @@
       </article></li>
       <li data-reveal style="--d:80ms"><article class="rc-dia">
         <span class="n">Clase 02</span>
-        <p class="rc-fecha">Sábado 23 de enero · <span style="white-space:nowrap">18:00–20:00 h</span></p>
+        <p class="rc-fecha">Sábado 23 de enero · <span style="white-space:nowrap">18:00–20:00 h (Madrid)</span></p>
         <h3>REConocer</h3>
         <p class="rc-sub">Libera tu mente y transforma tu percepción.</p>
         <p>Aprenderás a observar tus pensamientos sin identificarte con ellos y a reconocer las creencias y condicionamientos que distorsionan tu percepción y te alejan de tu verdadera esencia. Desarrollarás el discernimiento necesario para distinguir aquello que responde a tu ser de lo que has aprendido a creer, cultivando mayor claridad, paz mental y libertad interior.</p>
@@ -166,13 +166,74 @@
       </article></li>
       <li data-reveal style="--d:160ms"><article class="rc-dia">
         <span class="n">Clase 03</span>
-        <p class="rc-fecha">Domingo 24 de enero · <span style="white-space:nowrap">18:00–20:00 h</span></p>
+        <p class="rc-fecha">Domingo 24 de enero · <span style="white-space:nowrap">18:00–20:00 h (Madrid)</span></p>
         <h3>RECordar</h3>
         <p class="rc-sub">Reconecta con tu esencia divina y con Dios.</p>
         <p>Profundizarás en la comprensión de quién eres más allá de tus pensamientos, tus heridas y tu historia. Cultivarás una relación más íntima con Dios, desde una mirada llena de amor y libre de imposiciones y dogmas. Descubrirás cómo la fe y la entrega pueden ayudarte a caminar por la vida con mayor serenidad, confianza y sentido de propósito.</p>
         <p class="rc-lema">REConectar con Dios para RECordar quién verdaderamente eres.</p>
       </article></li>
     </ol>
+    <div class="rc-hora" id="hora-local" data-hora-local data-reveal style="--d:0ms">
+      <p class="rc-hora-base">Los horarios indicados son de Madrid y Bruselas (Europa central)</p>
+      <div class="rc-hora-consulta" hidden>
+        <div class="rc-hora-elige">
+          <label for="rc-zona">Consulta tu hora local</label>
+          <select id="rc-zona" autocomplete="off">
+            <optgroup label="Europa">
+              <option value="Europe/Madrid">Madrid, Bruselas, París, Roma</option>
+              <option value="Atlantic/Canary">Canarias</option>
+              <option value="Europe/Lisbon">Portugal (Lisboa)</option>
+              <option value="Europe/London">Reino Unido (Londres)</option>
+            </optgroup>
+            <optgroup label="América">
+              <option value="America/Argentina/Buenos_Aires">Argentina</option>
+              <option value="America/La_Paz">Bolivia</option>
+              <option value="America/Santiago">Chile</option>
+              <option value="America/Bogota">Colombia</option>
+              <option value="America/Costa_Rica">Costa Rica</option>
+              <option value="America/Havana">Cuba</option>
+              <option value="America/Guayaquil">Ecuador</option>
+              <option value="America/El_Salvador">El Salvador</option>
+              <option value="America/New_York">EE. UU.: Miami, Nueva York</option>
+              <option value="America/Chicago">EE. UU.: Houston, Chicago</option>
+              <option value="America/Los_Angeles">EE. UU.: Los Ángeles</option>
+              <option value="America/Guatemala">Guatemala</option>
+              <option value="America/Tegucigalpa">Honduras</option>
+              <option value="America/Mexico_City">México (CDMX)</option>
+              <option value="America/Managua">Nicaragua</option>
+              <option value="America/Panama">Panamá</option>
+              <option value="America/Asuncion">Paraguay</option>
+              <option value="America/Lima">Perú</option>
+              <option value="America/Puerto_Rico">Puerto Rico</option>
+              <option value="America/Santo_Domingo">República Dominicana</option>
+              <option value="America/Montevideo">Uruguay</option>
+              <option value="America/Caracas">Venezuela</option>
+            </optgroup>
+          </select>
+          <p class="rc-hora-nota" aria-live="polite"></p>
+        </div>
+        <ul class="rc-hora-clases" hidden>
+          <li data-inicio="2027-01-22T18:00:00Z"><span class="rc-hora-clase">Clase 01</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+          <li data-inicio="2027-01-23T17:00:00Z"><span class="rc-hora-clase">Clase 02</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+          <li data-inicio="2027-01-24T17:00:00Z"><span class="rc-hora-clase">Clase 03</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+        </ul>
+      </div>
+      <details class="rc-hora-tabla">
+        <summary>Ver horarios por país</summary>
+        <table>
+          <thead><tr><th scope="col">Lugar</th><th scope="col">Viernes 22</th><th scope="col">Sábado 23 y domingo 24</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Madrid, Bruselas</th><td>19:00–21:00 h</td><td>18:00–20:00 h</td></tr>
+              <tr><th scope="row">Canarias, Portugal, Reino Unido</th><td>18:00–20:00 h</td><td>17:00–19:00 h</td></tr>
+              <tr><th scope="row">Argentina, Chile, Uruguay, Paraguay</th><td>3:00–5:00&nbsp;p.&nbsp;m.</td><td>2:00–4:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Venezuela, Bolivia, República Dominicana, Puerto Rico, Cuba</th><td>2:00–4:00&nbsp;p.&nbsp;m.</td><td>1:00–3:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Miami, Nueva York, Colombia, Perú, Ecuador, Panamá</th><td>1:00–3:00&nbsp;p.&nbsp;m.</td><td>12:00–2:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Ciudad de México, Centroamérica, Houston</th><td>12:00–2:00&nbsp;p.&nbsp;m.</td><td>11:00&nbsp;a.&nbsp;m.–1:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Los Ángeles</th><td>10:00&nbsp;a.&nbsp;m.–12:00&nbsp;p.&nbsp;m.</td><td>9:00–11:00&nbsp;a.&nbsp;m.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
     <div class="rc-programa-cierre" data-reveal style="--d:0ms">
       <p class="rc-si-cierre">Una experiencia de reconexión con tu ser y con la vida.</p>
       <p class="rc-cta-medio"><a class="btn btn-primary" href="#inscripcion">Reservar mi plaza</a></p>
@@ -601,6 +662,7 @@
   });
 })();
 </script>
+<script src="../assets/hora-local.js?v=20270101a" defer></script>
 <script src="../assets/vendor/js.cookie.min.js" defer></script>
 <script src="../assets/consent.js" defer></script>
 </body>
