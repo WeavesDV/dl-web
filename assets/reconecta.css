@@ -492,3 +492,14 @@ body.rc-page{padding-top:0}
 }
 .rc-hora{scroll-margin-top:calc(var(--navh,64px) + 24px)}
 .rc-hora-enlace{color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Página /calendario/: para quien ya se ha inscrito */
+.rc-cal .wrap{max-width:1100px}
+.rc-cal h1{margin:0 0 12px;font-size:clamp(2.1rem,4vw,3.1rem);line-height:1.15;text-wrap:balance}
+.rc-cal .rc-cal-intro{margin:0;font-size:1.25rem;color:var(--secondary)}
+.rc-cal .rc-dia h2{margin:10px 0 20px;font-size:clamp(1.5rem,2.2vw,1.9rem)}
+.rc-cal .rc-cal-boton{margin-top:auto}
+.rc-cal .rc-cal-boton .btn{display:flex;justify-content:center;align-items:center;min-height:48px;text-align:center}
+.rc-cal-todas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:22px}
+.rc-cal-todas p{margin:0;font-size:1.125rem;color:var(--primary)}
+@media (min-width:901px){.rc-cal-dias{grid-template-columns:repeat(3,minmax(0,1fr))}}

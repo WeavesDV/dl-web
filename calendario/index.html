@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las clases de REConecta en tu calendario · Divine Light Journey</title>
+<meta name="description" content="Guarda las tres clases de REConecta en tu calendario y consulta tu hora local.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Las clases de REConecta en tu calendario · Divine Light Journey">
+<meta property="og:description" content="Guarda las tres clases de REConecta en tu calendario y consulta tu hora local.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261125a">
+<link rel="stylesheet" href="/assets/reconecta.css?v=20270101f">
+<script>document.documentElement.classList.add("rv");</script>
+</head>
+<body class="con-cristal">
+<nav class="nav"><div class="wrap"><a class="brand" href="/">Divine Light Journey</a><ul><li><a href="/">Inicio</a></li><li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/experiencias/">Experiencias</a></li><li><a href="/mision/">Misión</a></li><li><a href="/contacto/">Contacto</a></li></ul><details class="menu"><summary>Menú</summary><ul><li><a href="/">Inicio</a></li><li><a href="/quienes-somos/">Quiénes somos</a></li><li><a href="/experiencias/">Experiencias</a></li><li><a href="/mision/">Misión</a></li><li><a href="/contacto/">Contacto</a></li></ul></details><span class="lang"><b>ES</b> · <a href="/en/">EN</a></span></div></nav>
+<script>
+(function () {
+  var nav = document.querySelector("nav.nav");
+  if (!nav) return;
+  // --navh síncrono (justo tras la barra) para que el hueco del menú fijo no dé un salto al cargar.
+  function medir() { document.documentElement.style.setProperty("--navh", Math.round(nav.getBoundingClientRect().height) + "px"); }
+  medir();
+  addEventListener("resize", medir);
+  addEventListener("DOMContentLoaded", medir);
+  // Cristal mientras se ve la cabecera de la página; cielo cuando ha salido por arriba; cristal otra vez al
+  // asomar el pie. Vale para todas las páginas: cada una empieza por <body><nav><script><header>. El menú
+  // centrado de /v2/ no cambia (sale antes).
+  var pegado = false, pendiente = false;
+  function conmutar() {
+    pendiente = false;
+    var hero = document.querySelector("body > header") || document.querySelector(".hero-retrato"),
+        pie = document.querySelector("footer");
+    var quiere;
+    if (hero && pie) {
+      var fuera = hero.getBoundingClientRect().bottom <= nav.getBoundingClientRect().height + 1;
+      var alFinal = pie.getBoundingClientRect().top <= window.innerHeight - 80;
+      quiere = fuera && !alFinal;
+    } else {
+      quiere = (window.scrollY || 0) > 24;
+    }
+    if (quiere !== pegado) { pegado = quiere; nav.classList.toggle("nav--pegado", pegado); }
+  }
+  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(conmutar); } }
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", pedir);
+  addEventListener("DOMContentLoaded", pedir);   // el script va antes del hero y del pie: aún no existen
+  conmutar();
+})();
+</script>
+<section class="s-cream rc-page rc-cal"><div class="wrap">
+  <div class="eyebrow">REConecta · Enero de 2027</div>
+  <h1>Guarda las clases en tu calendario</h1>
+  <p class="rc-cal-intro">Se guardarán directamente en tu hora local.</p>
+  <ol class="rc-dias rc-cal-dias">
+    <li><article class="rc-dia">
+      <span class="n">Clase 01</span>
+      <p class="rc-fecha">Viernes 22 de enero · <span style="white-space:nowrap">19:00–21:00 h (Madrid)</span></p>
+      <h2>REConectar</h2>
+      <p class="rc-cal-boton"><a class="btn btn-primary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=REConecta%20%C2%B7%20Clase%2001%3A%20REConectar&amp;dates=20270122T180000Z%2F20270122T200000Z&amp;details=Entra%20desde%20la%20Escuela%20de%20Divine%20Light%20Journey%20o%20con%20el%20enlace%20que%20recibir%C3%A1s%20por%20email.%20Quedar%C3%A1%20grabada.&amp;location=Online%2C%20por%20Zoom" target="_blank" rel="noopener" aria-label="Añadir la clase 01, REConectar, a Google Calendar">Añadir a Google Calendar</a></p>
+    </article></li>
+    <li><article class="rc-dia">
+      <span class="n">Clase 02</span>
+      <p class="rc-fecha">Sábado 23 de enero · <span style="white-space:nowrap">18:00–20:00 h (Madrid)</span></p>
+      <h2>REConocer</h2>
+      <p class="rc-cal-boton"><a class="btn btn-primary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=REConecta%20%C2%B7%20Clase%2002%3A%20REConocer&amp;dates=20270123T170000Z%2F20270123T190000Z&amp;details=Entra%20desde%20la%20Escuela%20de%20Divine%20Light%20Journey%20o%20con%20el%20enlace%20que%20recibir%C3%A1s%20por%20email.%20Quedar%C3%A1%20grabada.&amp;location=Online%2C%20por%20Zoom" target="_blank" rel="noopener" aria-label="Añadir la clase 02, REConocer, a Google Calendar">Añadir a Google Calendar</a></p>
+    </article></li>
+    <li><article class="rc-dia">
+      <span class="n">Clase 03</span>
+      <p class="rc-fecha">Domingo 24 de enero · <span style="white-space:nowrap">18:00–20:00 h (Madrid)</span></p>
+      <h2>RECordar</h2>
+      <p class="rc-cal-boton"><a class="btn btn-primary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=REConecta%20%C2%B7%20Clase%2003%3A%20RECordar&amp;dates=20270124T170000Z%2F20270124T190000Z&amp;details=Entra%20desde%20la%20Escuela%20de%20Divine%20Light%20Journey%20o%20con%20el%20enlace%20que%20recibir%C3%A1s%20por%20email.%20Quedar%C3%A1%20grabada.&amp;location=Online%2C%20por%20Zoom" target="_blank" rel="noopener" aria-label="Añadir la clase 03, RECordar, a Google Calendar">Añadir a Google Calendar</a></p>
+    </article></li>
+  </ol>
+  <div class="rc-cal-todas">
+    <p>¿Usas el calendario de Apple, Outlook u otro? Añade las tres de una vez.</p>
+    <p><a class="btn btn-ghost" href="/calendario/reconecta.ics">Añadir las tres clases</a></p>
+  </div>
+    <div class="rc-hora" id="hora-local" data-hora-local>
+      <p class="rc-hora-base">Los horarios indicados son de Madrid y Bruselas (Europa central)</p>
+      <div class="rc-hora-consulta" hidden>
+        <div class="rc-hora-elige">
+          <label for="rc-zona">Consulta tu hora local</label>
+          <select id="rc-zona" autocomplete="off">
+            <optgroup label="Europa">
+              <option value="Europe/Madrid">Madrid, Bruselas, París, Roma</option>
+              <option value="Atlantic/Canary">Canarias</option>
+              <option value="Europe/Lisbon">Portugal (Lisboa)</option>
+              <option value="Europe/London">Reino Unido (Londres)</option>
+            </optgroup>
+            <optgroup label="América">
+              <option value="America/Argentina/Buenos_Aires">Argentina</option>
+              <option value="America/La_Paz">Bolivia</option>
+              <option value="America/Santiago">Chile</option>
+              <option value="America/Bogota">Colombia</option>
+              <option value="America/Costa_Rica">Costa Rica</option>
+              <option value="America/Havana">Cuba</option>
+              <option value="America/Guayaquil">Ecuador</option>
+              <option value="America/El_Salvador">El Salvador</option>
+              <option value="America/New_York">EE. UU.: Miami, Nueva York</option>
+              <option value="America/Chicago">EE. UU.: Houston, Chicago</option>
+              <option value="America/Los_Angeles">EE. UU.: Los Ángeles</option>
+              <option value="America/Guatemala">Guatemala</option>
+              <option value="America/Tegucigalpa">Honduras</option>
+              <option value="America/Mexico_City">México (CDMX)</option>
+              <option value="America/Managua">Nicaragua</option>
+              <option value="America/Panama">Panamá</option>
+              <option value="America/Asuncion">Paraguay</option>
+              <option value="America/Lima">Perú</option>
+              <option value="America/Puerto_Rico">Puerto Rico</option>
+              <option value="America/Santo_Domingo">República Dominicana</option>
+              <option value="America/Montevideo">Uruguay</option>
+              <option value="America/Caracas">Venezuela</option>
+            </optgroup>
+          </select>
+          <p class="rc-hora-nota" aria-live="polite"></p>
+        </div>
+        <ul class="rc-hora-clases" hidden>
+          <li data-inicio="2027-01-22T18:00:00Z"><span class="rc-hora-clase">Clase 01</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+          <li data-inicio="2027-01-23T17:00:00Z"><span class="rc-hora-clase">Clase 02</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+          <li data-inicio="2027-01-24T17:00:00Z"><span class="rc-hora-clase">Clase 03</span> <span class="rc-hora-dia"></span> <strong class="rc-hora-tramo"></strong></li>
+        </ul>
+      </div>
+      <details class="rc-hora-tabla">
+        <summary>Ver horarios por país</summary>
+        <table>
+          <thead><tr><th scope="col">Lugar</th><th scope="col">Viernes 22</th><th scope="col">Sábado 23 y domingo 24</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Madrid, Bruselas</th><td>19:00–21:00 h</td><td>18:00–20:00 h</td></tr>
+              <tr><th scope="row">Canarias, Portugal, Reino Unido</th><td>18:00–20:00 h</td><td>17:00–19:00 h</td></tr>
+              <tr><th scope="row">Argentina, Chile, Uruguay, Paraguay</th><td>3:00–5:00&nbsp;p.&nbsp;m.</td><td>2:00–4:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Venezuela, Bolivia, República Dominicana, Puerto Rico, Cuba</th><td>2:00–4:00&nbsp;p.&nbsp;m.</td><td>1:00–3:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Miami, Nueva York, Colombia, Perú, Ecuador, Panamá</th><td>1:00–3:00&nbsp;p.&nbsp;m.</td><td>12:00–2:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Ciudad de México, Centroamérica, Houston</th><td>12:00–2:00&nbsp;p.&nbsp;m.</td><td>11:00&nbsp;a.&nbsp;m.–1:00&nbsp;p.&nbsp;m.</td></tr>
+              <tr><th scope="row">Los Ángeles</th><td>10:00&nbsp;a.&nbsp;m.–12:00&nbsp;p.&nbsp;m.</td><td>9:00–11:00&nbsp;a.&nbsp;m.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+</div></section>
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand">Divine Light Journey</div>
+      <p>Desarrollo personal, bienestar y crecimiento humano.</p>
+    </div>
+    <div><h4>Información</h4><ul>
+      <li><a href="/quienes-somos/">Quiénes somos</a></li>
+      <li><a href="/mision/">Misión</a></li>
+      <li><a href="/contacto/">Contacto</a></li></ul></div>
+    <div><h4>Experiencias</h4><ul>
+      <li><a href="/reconecta/">REConecta</a></li>
+      <li><a href="/experiencias/">Programas y formaciones</a></li>
+      <li><a href="/experiencias/">Mentorías</a></li>
+      <li><a href="/experiencias/">Retiros</a></li></ul></div>
+    <div><h4>Legal</h4><ul>
+      <li><a href="/legal/privacidad/">Privacidad</a></li>
+      <li><a href="/legal/terminos/">Términos y condiciones</a></li>
+      <li><a href="/legal/cookies/">Cookies</a></li>
+      <li><a href="/desistimiento/">Desistir del contrato aquí</a></li>
+      <li><a href="#" data-ck-open>Configurar cookies</a></li></ul></div>
+  </div>
+  <div class="legalbar">© 2027 Divine Light Journey · Todos los derechos reservados</div>
+</footer>
+<script>
+(function () {
+  var els = [].slice.call(document.querySelectorAll("[data-reveal]"));
+  if (!els.length) return;
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (e) { e.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<div class="modal" id="dialogo-contacto" hidden>
+  <div class="modal-fondo" data-cerrar-modal></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="dlg-titulo">
+    <button class="modal-cerrar" type="button" aria-label="Cerrar" data-cerrar-modal>&times;</button>
+    <h2 id="dlg-titulo">Hablemos</h2>
+    <p class="modal-intro">Cuéntanos qué necesitas y te respondemos lo antes posible.</p>
+    <form class="form js-contacto" id="form-contacto-dlg" method="post" novalidate>
+      <div class="field"><label for="dlg-n">Nombre</label><input id="dlg-n" name="nombre" required autocomplete="name"></div>
+      <div class="field"><label for="dlg-e">Email</label><input id="dlg-e" name="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="dlg-m">Mensaje</label><textarea id="dlg-m" name="mensaje" rows="4" required></textarea></div>
+      <div class="field field-check">
+        <label for="dlg-consent"><input id="dlg-consent" name="consentimiento" type="checkbox" required>
+        He leído y acepto la <a href="/legal/privacidad/" target="_blank" rel="noopener">política de privacidad</a>.</label>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="dlg-empresa">No rellenar</label><input id="dlg-empresa" name="empresa" tabindex="-1" autocomplete="off"></div>
+      <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      <p class="form-estado" role="status" aria-live="polite" hidden></p>
+      <p class="hint">Tu mensaje se envía directamente a nuestro correo, sin abrir tu programa de correo.</p>
+    </form>
+  </div>
+</div>
+<script>
+(function () {
+  var dlg = document.getElementById("dialogo-contacto");
+  if (!dlg) return;
+  var ultimoFoco = null;
+
+  function abrir(ev) {
+    if (ev) ev.preventDefault();
+    ultimoFoco = document.activeElement;
+    dlg.hidden = false;
+    document.body.classList.add("modal-abierto");
+    var primero = dlg.querySelector("input, textarea") || dlg.querySelector("button");
+    if (primero) primero.focus();
+  }
+  function cerrar() {
+    dlg.hidden = true;
+    document.body.classList.remove("modal-abierto");
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+
+  document.addEventListener("click", function (ev) {
+    if (ev.target.closest("[data-modal]")) { abrir(ev); return; }
+    if (ev.target.closest("[data-cerrar-modal]")) cerrar();
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (dlg.hidden) return;
+    if (ev.key === "Escape") { cerrar(); return; }
+    if (ev.key !== "Tab") return;
+    // el foco no se escapa del diálogo mientras está abierto
+    var foco = [].slice.call(dlg.querySelectorAll("button, input, textarea, a[href]")).filter(function (e) {
+      return !e.disabled && e.offsetParent !== null;
+    });
+    if (!foco.length) return;
+    var primero = foco[0], ultimo = foco[foco.length - 1];
+    if (ev.shiftKey && document.activeElement === primero) { ev.preventDefault(); ultimo.focus(); }
+    else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primero.focus(); }
+  });
+})();
+</script>
+
+<script src="/assets/vendor/js.cookie.min.js" defer></script>
+<script src="/assets/consent.js" defer></script>
+
+<script src="/assets/hora-local.js?v=20270101a" defer></script>
+</body>
+</html>
