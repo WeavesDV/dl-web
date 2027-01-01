@@ -427,3 +427,11 @@ body.rc-page{padding-top:0}
 .rc-bonos .rc-bonos-pie{margin-top:clamp(30px,3.2vw,44px);max-width:62ch;font-family:var(--serif);font-style:italic;
   font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.4;color:var(--primary);text-wrap:balance}
 @media (max-width:760px){.rc-bonos-dos{grid-template-columns:minmax(0,1fr)}}
+
+/* Sobre mí: foto y texto a la par, y el propósito como cierre a todo el ancho */
+.rc-sobre .despertar-texto p{text-wrap:pretty}
+.rc-sobre .despertar-texto p:last-child{margin-bottom:0}
+@media (min-width:901px){.rc-sobre .despertar-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.05fr)}}
+.rc-sobre-cierre{max-width:900px;margin:clamp(36px,4.4vw,60px) auto 0;padding-top:clamp(30px,3.4vw,44px);border-top:1px solid var(--gold);text-align:center}
+.rc-sobre-cierre p{margin:0 auto;max-width:62ch;font-size:var(--rc-fs);line-height:1.75;color:var(--primary);text-wrap:balance}
+.rc-sobre-cierre .rc-sobre-proposito{margin-top:20px;max-width:none;font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2vw,1.65rem);line-height:1.45;text-wrap:balance}
